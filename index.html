@@ -480,6 +480,60 @@ html,body{overflow-x:clip;max-width:100%}
  .kc .heart{width:26px;height:26px;font-size:.85rem;top:7px;right:7px}
  #more-wrap{margin-top:20px!important}
 }
+
+/* ===== HP: halaman Fitur, Cara Pemesanan, Tentang Kami, FAQ, Kontak ===== */
+@media(max-width:860px){
+ /* hero halaman dalam: lebih pendek */
+ .hxg{padding:24px 14px 40px;gap:14px}
+ .hx h1{font-size:clamp(1.45rem,6.6vw,1.9rem);margin:8px 0}
+ .hx .lead{font-size:.78rem;margin-bottom:0}
+ .hx .bc{font-size:.68rem;margin-bottom:8px}
+ .hx .pill{font-size:.62rem;padding:2px 12px;margin-bottom:8px}
+ .hx .row{margin-top:14px;gap:8px}.hx .row .btn{font-size:.72rem;padding:8px 14px}
+ .hx::after{height:30px}
+ .wm{font-size:4.5rem;bottom:2px}
+ .hv{min-height:0;margin-top:2px}.hv .chip{display:none}.hv::before{width:200px;height:200px}
+ .hv .trio .phone{width:20vw;height:40vw;max-width:96px;max-height:192px;margin:0 -5px}
+ .hv .trio .ph1{width:25vw;height:50vw;max-width:120px;max-height:240px}
+ .fsr{font-size:.8rem;padding:9px 16px;margin-top:14px}
+ /* FITUR */
+ .gtabs{display:flex;flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;gap:8px;margin:-22px -0px 24px;padding:10px;border-radius:16px;scrollbar-width:none;scroll-snap-type:x proximity}
+ .gtabs::-webkit-scrollbar{display:none}
+ .gt{flex:none;font-size:.72rem;padding:4px 12px 4px 4px;gap:7px;border-radius:12px}.gt span{width:28px;height:28px;border-radius:9px;font-size:.8rem}.gt small{font-size:.6rem;padding:0 7px}
+ .gtabs~div[id^="g"]{margin-top:26px!important;margin-bottom:12px!important;gap:10px!important}
+ .gtabs~div[id^="g"] .bigic{width:34px!important;height:34px!important;font-size:.95rem!important;border-radius:11px!important}
+ .gtabs~div[id^="g"] h3{font-size:1.2rem!important}
+ .gtabs~.grid:not(.gr){display:flex;grid-template-columns:none;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -14px;padding:2px 14px 12px;scroll-padding-left:14px}
+ .gtabs~.grid:not(.gr)::-webkit-scrollbar{display:none}
+ .gtabs~.grid:not(.gr)>.fk{flex:0 0 42vw;max-width:190px;scroll-snap-align:start;padding:14px 10px;border-radius:14px}
+ .fk .bigic{width:42px!important;height:42px!important;font-size:1.1rem!important;border-radius:13px!important;margin-bottom:8px!important}
+ .fk b{font-size:.95rem}.fk .note{font-size:.66rem;line-height:1.4}
+ .grid.gr{grid-template-columns:repeat(3,1fr);gap:8px}
+ .ft{border-radius:14px;padding:10px 6px;gap:6px;font-size:.74rem;aspect-ratio:1/.9}.ft .ti{font-size:1.5rem}.ft::before{width:50px;height:50px}.ft::after{font-size:1rem;right:8px;bottom:2px}
+ /* CARA PEMESANAN: 2 baris x 4 */
+ .hw:has(>.hs:nth-child(4)),.hw[style]:has(>.hs:nth-child(4)){grid-template-columns:repeat(4,1fr)!important;gap:6px}
+ .hw[style]:not(:has(>.hs:nth-child(4))){grid-template-columns:repeat(3,1fr)!important;gap:6px}
+ .hw[style]::before,.hw[style]::after{display:block;top:19px}
+ .hw .hn{width:38px;height:38px;font-size:1.05rem;border-width:3px}
+ .hw .hc{padding:10px 4px;margin-top:10px;border-radius:12px}
+ .hw .hc .hi{font-size:1.2rem!important}.hw .hc b{font-size:.7rem;line-height:1.2}
+ .chk{gap:6px}.chk span{padding:6px 12px;font-size:.7rem}
+ /* TENTANG */
+ .grid:has(>div.fc){display:flex;grid-template-columns:none;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -14px;padding:2px 14px 12px;scroll-padding-left:14px}
+ .grid:has(>div.fc)::-webkit-scrollbar{display:none}
+ .grid:has(>div.fc)>.fc{flex:0 0 60vw;max-width:240px;scroll-snap-align:start;padding:16px 14px}
+ .fc .ic{font-size:1.4rem}.fc b{font-size:1rem}.fc p{font-size:.74rem;line-height:1.5}
+ .strip:not(.full){grid-template-columns:repeat(3,1fr);gap:10px 4px;padding:16px 8px;border-radius:14px;font-size:.7rem}
+ .strip:not(.full)>div b.serif{font-size:1.25rem!important}
+ /* KONTAK: 2 x 2 */
+ .grid:has(>a.fc){grid-template-columns:repeat(2,1fr);gap:8px}
+ .grid>a.fc{padding:14px 8px;border-radius:14px}
+ .grid>a.fc .note{font-size:.62rem;word-break:break-word}
+ .box.cf{margin-top:24px!important;padding:16px!important}
+ .cf h3{font-size:1.05rem}.cf input,.cf select,.cf textarea{font-size:.8rem;padding:9px 12px;margin-bottom:8px}
+ .cf textarea{height:84px}
+ .cta2 h3{font-size:.95rem}
+}
 </style>
 </head>
 <body>
