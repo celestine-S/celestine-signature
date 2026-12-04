@@ -278,6 +278,44 @@ html,body{overflow-x:clip;max-width:100%}
 @media(max-width:1080px){.rv-l{transform:translateX(-18px)}.rv-r{transform:translateX(18px)}.rv-z{transform:scale(.94)}}
 .bc{margin-bottom:12px}
 @media(max-width:860px){.hx .lead{margin-left:auto;margin-right:auto}.hv{max-width:440px;width:100%;margin:0 auto}}
+
+/* ===== DEMO: bar tidak lagi menutupi undangan ===== */
+.demo-shell{display:flex;flex-direction:column;height:100vh;height:100dvh}
+.demo-bar{position:static;flex:none}
+.demo-frame{flex:1;min-height:0;height:auto}
+@media(max-width:600px){.demo-bar{padding:8px 12px}.demo-bar .btn.s{padding:6px 12px;font-size:.74rem}}
+/* ===== HERO & KATEGORI: gambar terpisah dari cover katalog ===== */
+.heroimg{display:flex;align-items:center;justify-content:center;height:100%;padding:24px 0}
+.heroimg img{max-width:100%;max-height:430px;object-fit:contain;border-radius:22px;filter:drop-shadow(0 18px 30px rgba(117,70,56,.3));animation:floaty 6s ease-in-out infinite}
+.sd.on .heroimg{animation:pop 1s .2s both}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.ov:hover .thumb img{transform:scale(1.1)}
+@media(max-width:860px){.heroimg img{max-height:300px}}
+
+/* ===== BINGKAI HP ala iPhone (bezel hitam, tombol samping, tanpa kamera) ===== */
+.phone,.trio .phone,.cv .phone{--b:8px;border:var(--b) solid #0a0a0c;border-radius:15%/7.3%;overflow:visible;position:relative;background:#0a0a0c;outline:2px solid #7d7d83}
+.trio .phone,.cv .phone{--b:6px}
+.phone>svg{border-radius:inherit;overflow:hidden}
+.phone::after{content:"";position:absolute;z-index:3;top:0;bottom:0;left:calc(-1*var(--b) - 3px);right:calc(-1*var(--b) - 3px);pointer-events:none;
+ background:
+ linear-gradient(transparent 0 20%,#16161a 20% 25%,transparent 25% 29%,#16161a 29% 36%,transparent 36% 38%,#16161a 38% 45%,transparent 45%) left/3px 100% no-repeat,
+ linear-gradient(transparent 0 31%,#16161a 31% 42%,transparent 42%) right/3px 100% no-repeat}
+@media(max-width:600px){.trio .phone,.cv .phone{--b:4px}.phone,.trio .phone,.cv .phone{outline-width:1px}}
+
+/* ===== DEMO RESPONSIF: bar tipis + bingkai HP berskala ===== */
+.demo-bar{flex-wrap:nowrap;padding:6px 16px;gap:10px;min-height:46px}
+.demo-bar .nm{min-width:0;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.92rem}
+.demo-bar .row{flex-wrap:nowrap;gap:8px;flex:none}
+.demo-bar .btn.s{padding:6px 14px;font-size:.78rem;white-space:nowrap}
+.demo-stage{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;overflow:hidden;background:radial-gradient(circle at 50% 25%,#F8EBDD,#E2AC90)}
+.demo-dev.phone{--b:9px;flex:none;margin:0;width:calc(390px + 2*var(--b));height:calc(844px + 2*var(--b));transform:scale(var(--s,1));transform-origin:center center}
+.dv-if{display:block;width:100%;height:100%;border:0;background:#fff;border-radius:inherit}
+@media(max-width:700px),(max-height:480px){
+ .demo-stage{background:#fff;align-items:stretch}
+ .demo-stage .demo-dev.phone{width:100%;height:100%;border:0;border-radius:0;outline:0;box-shadow:none;background:#fff;transform:none}
+ .demo-dev.phone::after{display:none}
+ .demo-bar{padding:6px 10px;justify-content:center}.demo-bar .nm{display:none}.demo-bar .btn.s{padding:6px 10px;font-size:.72rem}
+}
 </style>
 </head>
 <body>
@@ -368,9 +406,16 @@ function orn(t,x,y,s=1){const a=t.ac||"#C65A3D";
   line:`<g stroke="${a}" stroke-width="2"><path d="M-40 0H40M-30 8H30M-20 16H20"/></g>`};
   return `<g transform="translate(${x} ${y}) scale(${s})">${m[t.o]||m.leaf}</g>`}
 
-function art(t,w=300,h=400,seed=0){
+/* ov: undefined = pakai cover katalog (img/ID.jpg) | null = tanpa gambar (ilustrasi saja) | "path" = gambar khusus */
+const EXT=["png","jpg","jpeg","webp"];
+/* coba ekstensi berikutnya (png → jpg → jpeg → webp); jika semua gagal, pakai cadangan */
+function nx(el,c){const b=el.dataset.b,i=(+el.dataset.i||0)+1;
+  if(i<EXT.length){el.dataset.i=i;const u=`${b}.${EXT[i]}`;el.localName==="image"?el.setAttribute("href",u):el.src=u}
+  else if(c)el.outerHTML=catFb(c);else el.remove()}
+function art(t,w=300,h=400,seed=0,ov){
   if(!t)return"";
-  const src=t.img||`img/${t.id}.jpg`;
+  const base=ov===undefined?(t.img?null:`img/${t.id}`):ov;
+  const src=ov===undefined&&t.img?t.img:null;
   const n=parseInt(t.bg.slice(1),16),dark=(.299*(n>>16)+.587*(n>>8&255)+.114*(n&255))/255<.45,g=`g${t.id}${seed}`;
   const rnd=i=>{const x=Math.sin(seed*91+i*17.3)*1e4;return x-Math.floor(x)};
   const gal=seed>=10,k=Math.min(w/250,h/480)*(gal?1.15+(seed%3)*.45:1),tx=gal?(rnd(1)-.5)*40:0;
@@ -381,7 +426,7 @@ function art(t,w=300,h=400,seed=0){
   for(const sx of[-1,1])for(let j=0;j<4;j++)arch+=lf(sx*(100+(j%2)*8),-20-j*75,sx*40)+fl(sx*(100+(j%2)*6),-18-j*75,15-j*1.5);
   let st="";if(dark)for(let j=0;j<10;j++)st+=`<circle cx="${(rnd(j)-.5)*220}" cy="${-(200+rnd(j+9)*250)}" r="1.6" fill="#fff" opacity=".8"/>`;
   const fig=`<path d="M-42 -150C-40 -110 -66 -60 -66 0H6C6 -60 -20 -110 -18 -150Z" fill="#fff" stroke="${t.ac}" stroke-opacity=".5"/><path d="M-42 -150L-38 -200Q-30 -208 -22 -200L-18 -150Z" fill="#fff" stroke="${t.ac}" stroke-opacity=".5"/><path d="M-30 -238C-64 -232 -68 -150 -64 -80L-52 -96C-50 -160 -44 -215 -30 -238Z" fill="#fff" opacity=".45"/><circle cx="-30" cy="-222" r="13" fill="${skin}"/><path d="M-43 -222A13 13 0 0 1 -17 -222Q-30 -232 -43 -222Z" fill="${hair}"/>${fl(-30,-140,10)}<rect x="18" y="-110" width="10" height="110" fill="${t.ink}"/><rect x="32" y="-110" width="10" height="110" fill="${t.ink}"/><path d="M10 -110L13 -200Q30 -214 47 -200L50 -110Z" fill="${t.ink}"/><path d="M26 -204L30 -150L34 -204Z" fill="#fff" opacity=".9"/><path d="M28 -196h4l2 14h-8z" fill="${t.ac}"/><circle cx="30" cy="-222" r="13" fill="${skin}"/><path d="M17 -224A13 13 0 0 1 43 -224Q30 -236 17 -224Z" fill="${hair}"/>${t.cat==="Adat"?`<path d="M-43 -230L-37 -248L-30 -238L-23 -248L-17 -230Z" fill="${t.ac}"/><path d="M15 -226Q30 -256 45 -226Z" fill="${t.ac}"/>`:""}`;
-  return `<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="${g}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${t.bg}"/><stop offset="1" stop-color="${t.ac}" stop-opacity=".6"/></linearGradient></defs><rect width="${w}" height="${h}" fill="url(#${g})"/><g transform="translate(${w/2+tx} ${h}) scale(${k})">${st}<circle cy="-290" r="84" fill="${t.ac}" opacity=".28"/><circle cy="-290" r="54" fill="#fff" opacity=".12"/><path d="M-100 0V-330A100 100 0 0 1 100 -330V0Z" fill="#fff" opacity=".1"/><path d="M-100 0V-330A100 100 0 0 1 100 -330V0" fill="none" stroke="${t.ink}" stroke-width="3" opacity=".55"/>${arch}<ellipse cy="4" rx="150" ry="24" fill="${t.ink}" opacity=".2"/>${fig}</g>${gal?"":`<text x="${w/2}" y="${h*.055}" text-anchor="middle" font-family="Cormorant Garamond,serif" font-style="italic" font-size="${Math.min(w*.07,h*.04)}" fill="${t.ink}">Annisa &amp; Bima</text>`}<image href="${src}" width="${w}" height="${h}" preserveAspectRatio="xMidYMid slice" onerror="this.remove()"/></svg>`
+  return `<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="${g}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${t.bg}"/><stop offset="1" stop-color="${t.ac}" stop-opacity=".6"/></linearGradient></defs><rect width="${w}" height="${h}" fill="url(#${g})"/><g transform="translate(${w/2+tx} ${h}) scale(${k})">${st}<circle cy="-290" r="84" fill="${t.ac}" opacity=".28"/><circle cy="-290" r="54" fill="#fff" opacity=".12"/><path d="M-100 0V-330A100 100 0 0 1 100 -330V0Z" fill="#fff" opacity=".1"/><path d="M-100 0V-330A100 100 0 0 1 100 -330V0" fill="none" stroke="${t.ink}" stroke-width="3" opacity=".55"/>${arch}<ellipse cy="4" rx="150" ry="24" fill="${t.ink}" opacity=".2"/>${fig}</g>${gal?"":`<text x="${w/2}" y="${h*.055}" text-anchor="middle" font-family="Cormorant Garamond,serif" font-style="italic" font-size="${Math.min(w*.07,h*.04)}" fill="${t.ink}">Annisa &amp; Bima</text>`}${base?`<image href="${base}.${EXT[0]}" data-b="${base}" data-i="0" width="${w}" height="${h}" preserveAspectRatio="xMidYMid slice" onerror="nx(this)"/>`:src?`<image href="${src}" width="${w}" height="${h}" preserveAspectRatio="xMidYMid slice" onerror="this.remove()"/>`:""}</svg>`
 }
 
 /* Helper untuk mengambil sample otomatis dari array T (aman berapapun jumlah T) */
@@ -404,8 +449,21 @@ const SL=[
 ];
 const saved=new Set();
 const waC=()=>`https://wa.me/${CONFIG.wa}?text=`+encodeURIComponent("Halo, saya tertarik membuat undangan digital custom (desain eksklusif dari awal sampai akhir).\n\nKonsep/tema yang saya inginkan:\nPerkiraan tanggal acara:\n\nMohon informasi lebih lanjut mengenai proses dan estimasi biaya.\n\nTerima kasih.");
-const trio=items=>`<div class="trio">${items.map((t,i)=>t?`<div class="phone ph${i}">${art(t,250,480,i)}</div>`:"").join("")}</div>`;
-const slider=()=>`<div class="sl"><button class="ar l" id="sprev" aria-label="Slide sebelumnya">‹</button><button class="ar r" id="snext" aria-label="Slide berikutnya">›</button>${SL.map((s,i)=>`<div class="sd${i?"":" on"}"><div class="wrap sc"><div><p class="kk">${s.k}</p><h1>${s.h}</h1><p>${s.p}</p><div class="row"><a class="btn" href="#katalog">Lihat Katalog</a>${wa(null,"Konsultasi via WhatsApp","btn o")}</div></div>${trio(s.items())}</div></div>`).join("")}<div class="dots">${SL.map((_,i)=>`<button data-i="${i}" aria-label="Slide ${i+1}" class="${i?"":"on"}"></button>`).join("")}</div></div>`;
+/* nf=1 → tanpa cover katalog (ilustrasi cadangan saja) */
+const trio=(items,nf)=>`<div class="trio">${items.map((t,i)=>t?`<div class="phone ph${i}">${art(t,250,480,i,nf?null:undefined)}</div>`:"").join("")}</div>`;
+
+/* ===== GAMBAR HERO (beranda) — bingkai HP tetap ada, isinya terpisah dari cover katalog =====
+   Slide 1: img/hero/slide1-1 (kiri), slide1-2 (tengah, besar), slide1-3 (kanan) — format .png / .jpg / .jpeg / .webp
+   Slide 2: img/hero/slide2-1.jpg ... slide2-3.jpg
+   Slide 3: img/hero/slide3-1.jpg ... slide3-3.jpg
+   Jika file belum ada, bingkai menampilkan ilustrasi cadangan (bukan cover katalog). */
+const heroArt=i=>`<div class="trio">${SL[i].items().map((t,j)=>t?`<div class="phone ph${j}">${art(t,250,480,j,`img/hero/slide${i+1}-${j+1}`)}</div>`:"").join("")}</div>`;
+
+/* ===== GAMBAR KATEGORI — terpisah dari cover katalog =====
+   Letakkan file di: img/kategori/basic.jpg, standard.jpg, premium.jpg, adat.jpg */
+const catFb=c=>art(T.find(x=>x.cat===c)||T[0],300,375,1,null);
+
+const slider=()=>`<div class="sl"><button class="ar l" id="sprev" aria-label="Slide sebelumnya">‹</button><button class="ar r" id="snext" aria-label="Slide berikutnya">›</button>${SL.map((s,i)=>`<div class="sd${i?"":" on"}"><div class="wrap sc"><div><p class="kk">${s.k}</p><h1>${s.h}</h1><p>${s.p}</p><div class="row"><a class="btn" href="#katalog">Lihat Katalog</a>${wa(null,"Konsultasi via WhatsApp","btn o")}</div></div>${heroArt(i)}</div></div>`).join("")}<div class="dots">${SL.map((_,i)=>`<button data-i="${i}" aria-label="Slide ${i+1}" class="${i?"":"on"}"></button>`).join("")}</div></div>`;
 const strip=()=>`<div class="stripbar"><div class="wrap"><div class="strip full">${FD.filter(f=>f.g==="Keunggulan").map(f=>`<div><span class="ic">${f.i}</span><b style="font-weight:500">${f.t}</b></div>`).join("")}</div></div></div>`;
 
 function nav(){return `<div class="top"><span>Terima undangan custom dari awal sampai akhir · Demo interaktif untuk setiap template</span><a href="${CONFIG.igUrl}" target="_blank" rel="noopener">${CONFIG.ig}</a></div><nav><div class="wrap"><a class="logo" href="#home">${CONFIG.brand}</a><button id="burger" aria-label="Menu">☰</button><div class="links" id="links"><a href="#home">Home</a><a href="#katalog">Katalog</a><a href="#fitur">Fitur</a><a href="#cara-pemesanan">Cara Pemesanan</a><a href="#tentang">Tentang Kami</a><a href="#faq">FAQ</a><a href="#kontak">Kontak</a><a class="srch" href="#katalog" aria-label="Cari template">⌕</a>${wa(null,"Pesan Sekarang")}</div></div></nav>`}
@@ -421,7 +479,7 @@ P.home=()=>{
 <div class="mq" aria-hidden="true"><div>${Array(14).fill("<span>Elegan</span>✦<span>Personal</span>✦<span>Berkesan</span>✦").join("")}</div></div>
 <section class="alt"><div class="wrap center"><h2>Undangan yang praktis dan terasa personal</h2><p class="lead">Kami menyediakan undangan pernikahan digital yang mudah dibagikan dan bisa disesuaikan dengan kebutuhan Anda.</p></div></section>
 <section class="swsec"><div class="wrap center"><h2>Pilihan lengkap untuk hari bahagiamu</h2><p class="lead">Dari desain minimalis sampai tema adat Nusantara.</p><div class="swrow">${[[T.length,"template siap pakai","Basic hingga Premium","tc","Koleksi"],[4,"kategori paket","Basic, Standard, Premium, Adat","cr","Paket"],[adatThemes.length||6,"tema adat Nusantara",adatThemes.length?adatThemes.join(", "):"Jawa, Sunda, Minang, Batak, Bugis, Bali","cl","Budaya"]].map(([n,l,d,c,tag],i)=>`<a href="${["#katalog","#fitur-paket-template","#katalog-adat"][i]}" class="sw ${c}" style="--d:${i*-1.7}s"><span class="str"></span><span class="hole"></span><div class="tg">${tag}</div><div class="bt"><span class="num" data-count="${n}">0</span><b>${l}</b><p>${d}</p></div></a>`).join("")}</div></div></section>
-<section><div class="wrap"><div class="sh2"><h2>Kategori Template</h2><div class="rt"><a class="lnk" href="#katalog">Lihat semua template</a><div class="hbs"><button data-dir="-1" aria-label="Geser ke kiri">‹</button><button data-dir="1" aria-label="Geser ke kanan">›</button></div></div></div><div class="hscroll">${Object.keys(CATS).map(c=>{const t=T.find(x=>x.cat===c)||T[0];return `<a class="ov" href="#katalog-${c.toLowerCase()}"><div class="thumb">${art(t,300,375,1)}</div><h3>${c}</h3><p style="font-size:.85rem">${CATS[c]}</p></a>`}).join("")}</div></div></section>
+<section><div class="wrap"><div class="sh2"><h2>Kategori Template</h2><div class="rt"><a class="lnk" href="#katalog">Lihat semua template</a><div class="hbs"><button data-dir="-1" aria-label="Geser ke kiri">‹</button><button data-dir="1" aria-label="Geser ke kanan">›</button></div></div></div><div class="hscroll">${Object.keys(CATS).map(c=>`<a class="ov" href="#katalog-${c.toLowerCase()}"><div class="thumb"><img src="img/kategori/${c.toLowerCase()}.png" data-b="img/kategori/${c.toLowerCase()}" data-i="0" alt="${c}" onerror="nx(this,'${c}')"></div><h3>${c}</h3><p style="font-size:.85rem">${CATS[c]}</p></a>`).join("")}</div></div></section>
 <section style="padding:40px 0"><div class="wrap promo"><div class="pl"><p>Pilihan template</p><h2>Mulai dari ${RP(minPrice)}</h2><p>Lihat demo interaktif, pilih yang cocok, lalu pesan lewat WhatsApp.</p><a class="btn" style="background:#fff;color:var(--tc);border-color:#fff" href="#katalog">Lihat Katalog</a></div><div class="pr">${trio(pick(["Standard","Premium","Adat"],3))}</div></div></section>
 <section class="alt"><div class="wrap"><div class="sh2"><h2>Template Terbaru</h2><div class="rt"><a class="lnk" href="#katalog">Lihat semua</a><div class="hbs"><button data-dir="-1" aria-label="Geser ke kiri">‹</button><button data-dir="1" aria-label="Geser ke kanan">›</button></div></div></div><div class="hscroll">${pop.map(t=>tCard(t,1)).join("")}</div></div></section>
 <section class="cst"><svg class="sbg2" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${orn({ac:"#fff",o:"flower"},100,110,2.4)}${orn({ac:"#fff",o:"leaf"},1100,600,2.6)}${orn({ac:"#fff",o:"diamond"},1080,90,1.8)}${orn({ac:"#fff",o:"batik"},130,600,1.8)}</svg><div class="wrap"><div class="cs"><div class="ct"><span class="pill">Layanan Custom</span><h2>Undangan Custom, Dirancang dari Awal sampai Akhir</h2><p>Punya konsep, tema, atau cerita sendiri? Kami merancang undangan eksklusif untuk Anda, dari konsultasi ide sampai link siap dibagikan.</p><ul class="ck"><li><a href="#fitur-konsep-tema">Konsep dan tema sesuai cerita Anda</a></li><li><a href="#fitur-desain-eksklusif">Desain eksklusif, bukan template</a></li><li><a href="#fitur-warna-font-ornamen">Warna, font, dan ornamen pilihan Anda</a></li><li><a href="#fitur-animasi-musik-video">Animasi, musik, dan video sesuai keinginan</a></li><li><a href="#fitur-fitur-tambahan">Fitur tambahan sesuai kebutuhan acara</a></li><li><a href="#fitur-pendampingan">Pendampingan sampai undangan siap tayang</a></li></ul><div class="row"><a class="btn" href="${waC()}" target="_blank" rel="noopener">Konsultasi Undangan Custom</a><a class="btn o" style="color:#F6EFE3;border-color:#F6EFE3" href="#cara-pemesanan">Lihat Alur Pemesanan</a></div><p class="note" style="margin-top:14px">Estimasi biaya disampaikan setelah konsultasi.</p></div><div class="cv"><a class="chip" href="#fitur-konsep-tema" style="top:4%;left:0">Konsep</a><a class="chip" href="#fitur-warna-font-ornamen" style="top:16%;right:-2%">Warna</a><a class="chip" href="#fitur-warna-font-ornamen" style="bottom:14%;left:2%">Font</a><a class="chip" href="#fitur-animasi-musik-video" style="bottom:4%;right:4%">Musik</a><div><div class="sk"><svg viewBox="0 0 250 480" fill="none" stroke="#F6EFE3" stroke-width="2.5" stroke-linecap="round"><circle class="ln" cx="125" cy="140" r="62"/><path class="ln" d="M70 245H180M90 272H160"/><path class="ln" d="M55 330H195M55 356H195M55 382H140"/><rect class="ln" x="80" y="420" width="90" height="30" rx="15"/><path class="ln" d="M30 40H100M150 40H220"/></svg></div><span class="cap">Ide Anda</span></div><span class="ar2">➜</span><div><div class="phone">${art(T.find(x=>x.cat==="Premium")||T[0],250,480,7)}</div><span class="cap">Hasil akhir</span></div></div></div><div class="jr">${[["Konsultasi","Ceritakan ide dan kebutuhan acara."],["Konsep","Moodboard, warna, dan gaya desain."],["Desain","Rancangan eksklusif untuk Anda."],["Pengembangan","Animasi, fitur, dan uji tampilan."],["Peluncuran","Link siap dibagikan ke tamu."]].map(([t,d],i)=>`<div class="jc"><b>${i+1}</b><h4>${t}</h4><p>${d}</p></div>`).join("")}</div></div></section>
@@ -509,18 +567,26 @@ P.demo=id=>{
   const t=T.find(x=>x.id===id);
   if(!t)return P.katalog();
   return `
+  <div class="demo-shell">
     <div class="demo-bar">
-      <span><span class="tag">DEMO</span> ${t.n} <small style="opacity:.8">(${t.id})</small></span>
+      <span class="nm"><span class="tag">DEMO</span> <span class="ttl">${t.n} <small style="opacity:.8">(${t.id})</small></span></span>
       <span class="row" style="margin:0">
-        <a class="btn o s" style="color:#fff;border-color:#fff" href="demo/${t.id}.html" target="_blank" rel="noopener">Buka Layar Penuh ↗</a>
-        <a class="btn o s" style="color:#fff;border-color:#fff" href="#katalog">Kembali ke Katalog</a>
+        <a class="btn o s" style="color:#fff;border-color:#fff" href="demo/${t.id}.html" target="_blank" rel="noopener">Layar Penuh ↗</a>
+        <a class="btn o s" style="color:#fff;border-color:#fff" href="#katalog">← Katalog</a>
         ${wa(t,"Pesan Template Ini")}
       </span>
     </div>
-    <iframe class="demo-frame" src="demo/${t.id}.html" title="Demo ${t.n}"></iframe>
-  `;
+    <div class="demo-stage"><div class="demo-dev phone"><iframe class="dv-if" src="demo/${t.id}.html" title="Demo ${t.n}"></iframe></div></div>
+  </div>`;
 };
-function bindDemo(){}
+/* Demo menyesuaikan perangkat: di laptop/tablet tampil dalam bingkai HP (skala otomatis agar muat), di HP tampil penuh */
+function bindDemo(){
+  const fit=()=>{const st=$(".demo-stage"),d=$(".demo-dev");if(!st||!d)return;
+    if(matchMedia("(max-width:700px),(max-height:480px)").matches){d.style.setProperty("--s",1);return}
+    const s=Math.min(1,(st.clientHeight-24)/d.offsetHeight,(st.clientWidth-24)/d.offsetWidth);
+    d.style.setProperty("--s",Math.max(.3,s).toFixed(3))};
+  fit();window.onresize=fit;
+}
 
 /* ===== Router ===== */
 let cur="";
