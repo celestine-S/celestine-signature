@@ -1,5 +1,5 @@
 const T = [
-  {id:"T001", n:"Royal Navy Gold", cat:"Basic", th:"Luxury", p:49000, bg:"#0a1e3c", ink:"#f5f7f9", ac:"#cdb27a", f:"'Cormorant Garamond',serif", o:"diamond"},
+  {id:"T001", n:"Royal Navy Gold", cat:"Basic", th:"Luxury", p:80000, bg:"#0a1e3c", ink:"#f5f7f9", ac:"#cdb27a", f:"'Cormorant Garamond',serif", o:"diamond"},
   {id:"T002", n:"Envelope Blush", cat:"Basic", th:"Floral", p:59000, bg:"#fbf8f3", ink:"#4a4350", ac:"#c9a45c", f:"'Cormorant Garamond',serif", o:"flower"},
   {id:"T003", n:"Emerald Gold", cat:"Standard", th:"Luxury", p:99000, bg:"#06130e", ink:"#efe4cc", ac:"#c9a45c", f:"'Cormorant Garamond',serif", o:"diamond"},
   {id:"T004", n:"Soft Arch Floral", cat:"Standard", th:"Floral", p:119000, bg:"#fbf7f3", ink:"#5b4a45", ac:"#e3a495", f:"'Cormorant Garamond',serif", o:"flower"},
