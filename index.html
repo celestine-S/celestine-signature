@@ -316,6 +316,170 @@ html,body{overflow-x:clip;max-width:100%}
  .demo-dev.phone::after{display:none}
  .demo-bar{padding:6px 10px;justify-content:center}.demo-bar .nm{display:none}.demo-bar .btn.s{padding:6px 10px;font-size:.72rem}
 }
+
+/* ===== HP: meniru tampilan laptop (skala kecil, berjajar ke samping) — hanya layar <=860px ===== */
+@media(max-width:860px){
+ body{font-size:13.5px;line-height:1.55}
+ section{padding:34px 0}
+ .wrap{padding:0 14px}
+ h2{font-size:1.3rem;line-height:1.2;margin-bottom:.3rem}
+ h3{font-size:1.05rem}
+ .lead{font-size:.78rem;margin:0 auto 20px;max-width:none}
+ section h2::after{width:48px;margin-top:6px}
+ .btn{font-size:.72rem;padding:8px 14px}.btn.s{font-size:.68rem;padding:6px 10px}
+ .top{font-size:.66rem;padding:5px 14px}
+ nav .wrap{height:54px}.links{top:54px}.logo{font-size:1.25rem}
+ /* HERO 2 kolom seperti laptop */
+ .sl{height:auto;display:grid}
+ .sd{grid-area:1/1;position:relative;inset:auto;transform:translateX(24px)}.sd.on{transform:none}
+ .wrap.sc{height:auto;display:grid;grid-template-columns:1.12fr .88fr;gap:4px;align-items:center;padding:26px 14px 56px;text-align:left}
+ .sc h1{font-size:clamp(1.25rem,6vw,1.7rem);line-height:1.12;margin:4px 0 8px}
+ .sc p{font-size:.7rem;line-height:1.5}.kk{font-size:.66rem}
+ .sc .row{flex-direction:row;flex-wrap:wrap;justify-content:flex-start;gap:6px;margin-top:12px;width:auto;max-width:none}
+ .sc .row .btn{width:auto;padding:7px 11px;font-size:.62rem}
+ .trio .phone{width:14vw;height:28vw;max-width:70px;max-height:140px;margin:0 -5px;border-radius:12px}
+ .trio .ph1{width:18vw;height:36vw;max-width:90px;max-height:180px}
+ .trio .phone,.cv .phone{--b:3px}
+ .ar{top:auto;bottom:10px;transform:none;width:28px;height:28px;font-size:1.1rem}.ar.l{left:12px}.ar.r{right:12px}.ar:hover{transform:scale(1.1)}
+ .dots{bottom:20px}.dots button{width:7px;height:7px}.dots button.on{width:20px}
+ .petals i{opacity:.35}
+ /* FITUR: polos, tanpa kotak */
+ .stripbar{background:#fff}
+ .strip.full{display:grid;grid-template-columns:repeat(3,1fr);gap:12px 4px;padding:18px 0;background:none;box-shadow:none;border-radius:0}
+ .strip.full>div{padding:0 2px;gap:4px;font-size:.68rem;background:none;box-shadow:none}
+ .strip.full b{font-size:.68rem;line-height:1.3}
+ .strip .ic{font-size:1.15rem}
+ .mq{font-size:.9rem;padding:8px 0}
+ /* kartu gantung 3 berjajar */
+ .swrow{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding-top:30px;margin-top:4px}
+ .swrow::before{display:block;left:6%;right:6%}
+ .str{display:block;top:-30px;height:44px}
+ .sw{max-width:none;min-height:165px;padding:12px 6px 14px;border-radius:14px;transform-origin:50% -30px;animation:swing 5.5s ease-in-out var(--d) infinite alternate}
+ .sw .hole{top:8px;width:8px;height:8px;margin-left:-4px}
+ .sw .tg{top:26px;left:6px;font-size:.5rem;padding:7px 3px;letter-spacing:.06em}
+ .num{font-size:2.1rem}.sw b{font-size:.78rem;line-height:1.2;margin-top:2px}.sw p{display:none}
+ /* judul section sejajar */
+ .sh2{flex-direction:row;flex-wrap:nowrap;align-items:flex-end;gap:8px;margin-bottom:14px}
+ .sh2 h2{margin-bottom:0}.rt{gap:8px}.lnk{font-size:.7rem;white-space:nowrap}.hbs{display:none}
+ .hscroll{gap:10px;padding:8px 2px 18px;margin:0}
+ /* kategori 4 berjajar */
+ .hscroll .ov{flex:1 0 22%;max-width:none}
+ .ov .thumb{border-radius:12px;margin-bottom:6px}.ov h3{font-size:.8rem}.ov p{display:none}
+ /* template terbaru */
+ .hscroll .card{flex:0 0 42vw;max-width:none}
+ .card .pad{padding:10px 8px}.card h3{font-size:.95rem}.price{font-size:.95rem}.badge{font-size:.55rem;padding:1px 6px}
+ .card .row{gap:5px;margin-top:8px}
+ .hscroll .tm{flex-basis:60vw}.feat{padding:16px}
+ /* promo 2 kolom */
+ section[style*="padding:40px"]{padding:20px 0!important}
+ .promo{grid-template-columns:1fr 1.25fr;border-radius:14px}
+ .pl{padding:16px 12px;gap:8px}.pl h2{font-size:1.1rem}.pl p{font-size:.68rem;line-height:1.45}
+ .pr{padding:12px 2px}
+ .pr .trio .phone{width:14vw;height:28vw;max-width:64px;max-height:128px;margin:0 -4px}
+ .pr .trio .ph1{width:18vw;height:36vw;max-width:82px;max-height:164px}
+ /* custom */
+ .cs{grid-template-columns:1fr;gap:18px}
+ .cst h2{font-size:1.3rem}.pill{font-size:.66rem;padding:2px 12px;margin-bottom:8px}
+ .ck{grid-template-columns:1fr 1fr;gap:8px 12px;margin:14px 0 16px}.ck li{font-size:.68rem;line-height:1.4;padding-left:18px}
+ .cv{min-height:0;gap:8px;padding:8px 0 0}
+ .cv .phone,.sk{width:28vw;height:56vw;max-width:130px;max-height:260px}
+ .cv .chip{font-size:.6rem;padding:3px 9px}.cap{font-size:.65rem}.cv .ar2{font-size:1.1rem}
+ .jr{grid-template-columns:repeat(5,1fr);gap:5px;margin-top:26px}
+ .jc{padding:10px 3px;border-radius:12px}.jc b{width:24px;height:24px;font-size:.7rem;margin-bottom:5px}.jc h4{font-size:.68rem;line-height:1.2}.jc p{display:none}
+ .cta2{flex-direction:row;padding:14px;gap:10px;margin-top:24px}.cta2 h3{font-size:.95rem}.cta2 p{font-size:.68rem}
+ /* cara pemesanan 4 berjajar */
+ .how .hw{grid-template-columns:repeat(4,1fr);gap:6px;margin-top:18px}
+ .how .hw::before,.how .hw::after{display:block;top:19px}
+ .how .hn{width:38px;height:38px;font-size:1.05rem;border-width:3px}
+ .how .hc{padding:10px 4px;margin-top:10px;border-radius:12px}.how .hi{font-size:1.1rem}.how .hc b{font-size:.72rem;line-height:1.2}.how .hc p{display:none}
+ /* FAQ & footer */
+ .faq details{padding:11px 14px;margin-bottom:8px}.faq summary{font-size:.8rem}.faq p{font-size:.75rem}
+ .bn{padding:14px 0}.bn .wrap{grid-template-columns:repeat(2,1fr);gap:4px 10px}.bn a,.bn .wrap>div{padding:6px 4px;font-size:.78rem}
+ footer{padding:30px 0 18px;font-size:.78rem}footer .grid{grid-template-columns:repeat(2,1fr);gap:16px}
+ footer .grid>div:first-child,footer .grid>div:last-child{grid-column:1/-1}
+}
+@media(max-width:380px){.sc h1{font-size:1.15rem}.strip.full b{font-size:.64rem}}
+
+@media(max-width:860px){.how .hw[style]{grid-template-columns:repeat(4,1fr)!important}}
+
+/* ===== HP: hero lebih besar & terbaca ===== */
+@media(max-width:860px){
+ .wrap.sc{display:flex;flex-direction:column;align-items:center;text-align:center;gap:30px;padding:30px 20px 64px}
+ .sc h1{font-size:clamp(1.7rem,7.4vw,2.2rem);line-height:1.12;margin:6px 0 10px}
+ .sc p{font-size:.88rem;line-height:1.6}.kk{font-size:.82rem}
+ .sc .row{justify-content:center;gap:10px;margin-top:16px}
+ .sc .row .btn{font-size:.8rem;padding:10px 18px}
+ .sc .trio{width:100%}
+ .sc .trio .phone{width:26vw;height:52vw;max-width:130px;max-height:260px;margin:0 -7px;border-radius:18px}
+ .sc .trio .ph1{width:33vw;height:66vw;max-width:164px;max-height:328px}
+ .ar{bottom:16px;width:34px;height:34px}.dots{bottom:26px}
+}
+@media(max-width:380px){.sc .row .btn{font-size:.74rem;padding:9px 14px}}
+
+/* ===== HP: tanpa paralaks saat scroll + fitur bisa di-swipe ===== */
+@media(max-width:860px){
+ .trio,.hero .phone,.phone,.hero::before{translate:none!important}
+ .stripbar{overflow:hidden}
+ .strip.full{display:flex;grid-template-columns:none;gap:6px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin:0 -14px;padding:20px 14px;scroll-padding-left:14px}
+ .strip.full::-webkit-scrollbar{display:none}
+ .strip.full>div{flex:0 0 34vw;max-width:160px;scroll-snap-align:start;padding:0 6px;gap:8px}
+ .strip.full b{font-size:.76rem;line-height:1.35}
+ .strip .ic{font-size:1.4rem}
+}
+
+/* ===== HP: lima tahap custom bisa di-swipe, deskripsi tampil ===== */
+@media(max-width:860px){
+ .jr{display:flex;grid-template-columns:none;gap:10px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin:26px -14px 0;padding:4px 14px 6px;scroll-padding-left:14px}
+ .jr::-webkit-scrollbar{display:none}
+ .jc{flex:0 0 44vw;max-width:200px;scroll-snap-align:start;padding:16px 12px 18px;border-radius:16px}
+ .jc b{width:30px;height:30px;font-size:.85rem;margin-bottom:8px}
+ .jc h4{font-size:1rem;line-height:1.2}
+ .jc p{display:block;font-size:.74rem;line-height:1.45;margin-top:4px}
+}
+
+@media(max-width:860px){
+ .jr{gap:8px;margin-top:20px}
+ .jc{flex:0 0 33vw;max-width:140px;padding:11px 9px 13px;border-radius:13px}
+ .jc b{width:24px;height:24px;font-size:.7rem;margin-bottom:5px}
+ .jc h4{font-size:.82rem}
+ .jc p{font-size:.64rem;line-height:1.4;margin-top:3px}
+}
+
+/* ===== HP: bar info swipe + halaman Katalog ringkas ===== */
+@media(max-width:860px){
+ .bn{padding:12px 0;overflow:hidden}
+ .bn .wrap{display:flex;grid-template-columns:none;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:0 14px}
+ .bn .wrap::-webkit-scrollbar{display:none}
+ .bn .wrap>div{flex:0 0 38vw;max-width:170px;scroll-snap-align:start;padding:4px 6px;font-size:.72rem;line-height:1.35}
+ .bn .wrap>div b{font-size:.74rem;margin-bottom:2px}.bn .note{font-size:.64rem}
+ /* katalog */
+ .kh{padding:28px 0 26px}.kh h1{font-size:clamp(1.4rem,6.4vw,1.8rem);margin-top:8px}
+ .kh .lead{font-size:.74rem;margin-top:8px!important}
+ .ks{margin-top:14px;padding:4px 4px 4px 14px;max-width:none}.ks input{font-size:.76rem;padding:6px 0}
+ .kst{flex-wrap:nowrap;gap:0;justify-content:space-between;margin-top:18px;font-size:.6rem}
+ .kst>div{flex:1;text-align:center}.kst b{font-size:1.15rem}
+ section[style*="padding-top:44px"]{padding-top:20px!important}
+ .ktabs{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;gap:8px;margin:0 -14px;padding:2px 14px 6px;scroll-snap-type:x proximity;scrollbar-width:none}
+ .ktabs::-webkit-scrollbar{display:none}
+ .kt{flex:none;padding:6px 14px;font-size:.72rem}
+ #kd{font-size:.66rem;margin-top:6px!important}
+ .kbar{display:block;margin:12px 0;padding:10px 12px;border-radius:14px}
+ .kbar>span{display:block;font-size:.74rem;margin-bottom:8px}
+ .kbar .filters{display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:6px}
+ .kbar select{width:100%;min-width:0;font-size:.66rem;padding:7px 4px;border-radius:10px}
+ .kbar .btn.s{padding:7px 10px}
+ #list.grid{grid-template-columns:repeat(2,1fr);gap:10px}
+ .kc{border-radius:14px}
+ .kc .pad{padding:8px 6px 10px}.kc h3{font-size:.84rem;margin:4px 0 0!important}
+ .kc .note{font-size:.58rem}.kc .price{font-size:.86rem}
+ .kc .badge{font-size:.5rem;padding:1px 6px;margin-right:2px}
+ .kc .row{flex-direction:column;gap:4px;margin-top:6px}
+ .kc .row .btn{width:100%;text-align:center;font-size:.62rem;padding:6px 4px}
+ .kb{top:7px;left:7px;font-size:.5rem;padding:2px 8px}
+ .kov{display:none}
+ .kc .heart{width:26px;height:26px;font-size:.85rem;top:7px;right:7px}
+ #more-wrap{margin-top:20px!important}
+}
 </style>
 </head>
 <body>
