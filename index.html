@@ -534,6 +534,47 @@ html,body{overflow-x:clip;max-width:100%}
  .cf textarea{height:84px}
  .cta2 h3{font-size:.95rem}
 }
+
+/* ===== HP: kartu "Kirim Pesan via WhatsApp" dirapikan ===== */
+@media(max-width:860px){
+ .box.cf{padding:22px 18px 20px!important;border-radius:22px;margin-top:22px!important;box-shadow:0 10px 30px rgba(117,70,56,.12)}
+ .cf h3{display:flex;align-items:center;gap:10px;font-size:1.15rem;margin:0 0 6px}
+ .cf h3::before{content:"✆";flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--cream);color:var(--tc);font-size:.95rem}
+ .cf .note{font-size:.76rem;line-height:1.5;margin:0 0 18px!important}
+ .cf input,.cf select,.cf textarea{display:block;width:100%;font-size:.85rem;padding:12px 14px;margin:0 0 10px;background:#FBF6EE;border:1.5px solid #EBD8C8;border-radius:14px;color:var(--brown);outline:none;transition:border-color .2s,background .2s,box-shadow .2s}
+ .cf input:focus,.cf select:focus,.cf textarea:focus{border-color:var(--tc);background:#fff;box-shadow:0 0 0 3px rgba(198,90,61,.12)}
+ .cf select{-webkit-appearance:none;appearance:none;padding-right:38px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1.5l6 6 6-6' fill='none' stroke='%23C65A3D' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center}
+ .cf textarea{height:104px;resize:none;line-height:1.5}
+ .cf .btn{width:100%;padding:13px 20px;font-size:.88rem;margin-top:6px;box-shadow:0 8px 18px rgba(198,90,61,.28)}
+}
+
+/* ===== PERBAIKAN LAYOUT LAPTOP & UMUM ===== */
+/* kartu formulir Kontak (semua ukuran layar) */
+.box.cf{border-radius:22px;box-shadow:0 10px 30px rgba(117,70,56,.12)}
+.cf h3{display:flex;align-items:center;gap:10px;margin:0 0 6px}
+.cf h3::before{content:"✆";flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--cream);color:var(--tc);font-size:.95rem}
+.cf .note{line-height:1.5;margin:0 0 18px!important}
+.cf input,.cf select,.cf textarea{display:block;width:100%;padding:12px 14px;margin:0 0 10px;background:#FBF6EE;border:1.5px solid #EBD8C8;border-radius:14px;color:var(--brown);outline:none;transition:border-color .2s,background .2s,box-shadow .2s}
+.cf input:focus,.cf select:focus,.cf textarea:focus{border-color:var(--tc);background:#fff;box-shadow:0 0 0 3px rgba(198,90,61,.12)}
+.cf select{-webkit-appearance:none;appearance:none;padding-right:38px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1.5l6 6 6-6' fill='none' stroke='%23C65A3D' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center}
+.cf textarea{resize:none;line-height:1.5}
+.cf .btn{width:100%;margin-top:6px;box-shadow:0 8px 18px rgba(198,90,61,.28)}
+@media(min-width:861px){
+ .box.cf{padding:34px 38px 32px!important;max-width:640px!important}
+ .cf h3{font-size:1.4rem}.cf textarea{height:124px}.cf .btn{padding:14px 24px}
+ /* Fitur: tab satu baris, kartu tidak menyisakan 1 kartu sendirian */
+ .gtabs{max-width:980px;flex-wrap:nowrap;gap:10px}
+ .gt{flex:1 1 auto;justify-content:center;white-space:nowrap}
+ .gtabs~.grid:not(.gr):has(>.fk:nth-child(6):last-child){grid-template-columns:repeat(3,1fr)}
+ .gtabs~.grid:not(.gr):has(>.fk:nth-child(5):last-child){grid-template-columns:repeat(5,1fr);gap:16px}
+ .gtabs~.grid:not(.gr):has(>.fk:nth-child(4):last-child){grid-template-columns:repeat(4,1fr)}
+ /* Tentang & Kontak: kartu memenuhi lebar */
+ .grid:has(>div.fc){grid-template-columns:repeat(3,1fr)}
+ .grid:has(>a.fc){grid-template-columns:repeat(4,1fr)}
+ /* Footer: kolom pertama lebih lebar */
+ footer .grid{grid-template-columns:2fr .8fr .8fr 1.4fr;gap:32px}
+}
+@media(min-width:1100px){.gtabs~.grid.gr{grid-template-columns:repeat(7,1fr)}}
 </style>
 </head>
 <body>
@@ -555,6 +596,29 @@ const RP=n=>"Rp"+n.toLocaleString("id-ID");
 
 /* Cadangan jika data-template.js belum dibuat */
 if(typeof T==="undefined"){window.T=[];}
+
+/* ===== FILTER HARGA otomatis dari data template =====
+   - harga ditulis sebagai angka ATAU teks ("Rp149.000", "149000") → semua dibaca sebagai angka
+   - rentang dihitung dari harga template yang ada, jadi setiap template pasti masuk satu rentang
+     (tidak ada lagi opsi kosong / template yang tidak terdeteksi). */
+T.forEach(t=>{if(typeof t.p!=="number")t.p=parseInt(String(t.p==null?"":t.p).replace(/\D/g,""),10)||0});
+const PRICE_OPTS=(()=>{
+  const ps=T.map(t=>t.p).filter(p=>p>0).sort((a,b)=>a-b),u=[...new Set(ps)],n=ps.length;
+  const cnt=f=>ps.filter(f).length;
+  if(!n)return [];
+  if(u.length<=3)return u.map((v,i)=>({v:"p"+i,label:RP(v),test:p=>p===v}));          // 1–3 harga berbeda: satu opsi per harga
+  const q=(a,b)=>ps[Math.min(n-1,Math.floor(n*a/b))];
+  let t1=q(1,3),t2=q(2,3);
+  const rnd=v=>Math.round(v/5000)*5000;
+  const ok=(a,b)=>a>ps[0]&&b>a&&cnt(p=>p<a)>0&&cnt(p=>p>=a&&p<b)>0&&cnt(p=>p>=b)>0;
+  if(ok(rnd(t1),rnd(t2))){t1=rnd(t1);t2=rnd(t2)}
+  if(!ok(t1,t2)){t1=u[Math.floor(u.length/3)];t2=u[Math.floor(2*u.length/3)]}
+  return [
+    {v:"a",label:"Di bawah "+RP(t1),test:p=>p>0&&p<t1},
+    {v:"b",label:RP(t1)+" – "+RP(t2-1),test:p=>p>=t1&&p<t2},
+    {v:"c",label:RP(t2)+" ke atas",test:p=>p>=t2}
+  ];
+})();
 
 const CATS={Basic:"Minimalis, sederhana, bersih, dan elegan.",Standard:"Lebih dekoratif dengan galeri, RSVP, dan amplop digital.",Premium:"Eksklusif dengan animasi pembuka dan video prewedding.",Adat:"Tema budaya Indonesia: Jawa, Sunda, Minang, Batak, Bugis, Bali."};
 const FEATS=[["✦","Desain elegan"],["➚","Praktis dan mudah dibagikan"],["❏","Banyak pilihan template"],["▭","Tampilan responsif"],["✎","Informasi acara lengkap"],["✆","Pemesanan mudah via WhatsApp"]];
@@ -668,7 +732,7 @@ const SL=[
 const saved=new Set();
 const waC=()=>`https://wa.me/${CONFIG.wa}?text=`+encodeURIComponent("Halo, saya tertarik membuat undangan digital custom (desain eksklusif dari awal sampai akhir).\n\nKonsep/tema yang saya inginkan:\nPerkiraan tanggal acara:\n\nMohon informasi lebih lanjut mengenai proses dan estimasi biaya.\n\nTerima kasih.");
 /* nf=1 → tanpa cover katalog (ilustrasi cadangan saja) */
-const trio=(items,nf)=>`<div class="trio">${items.map((t,i)=>t?`<div class="phone ph${i}">${art(t,250,480,i,nf?null:undefined)}</div>`:"").join("")}</div>`;
+const trio=(items,nf)=>`<div class="trio">${items.map((t,i)=>t?`<div class="phone ph${i}">${art(t,250,480,i,`img/hero/slide1-${i+1}`)}</div>`:"").join("")}</div>`;
 
 /* ===== GAMBAR HERO (beranda) — bingkai HP tetap ada, isinya terpisah dari cover katalog =====
    Slide 1: img/hero/slide1-1 (kiri), slide1-2 (tengah, besar), slide1-3 (kanan) — format .png / .jpg / .jpeg / .webp
@@ -676,6 +740,18 @@ const trio=(items,nf)=>`<div class="trio">${items.map((t,i)=>t?`<div class="phon
    Slide 3: img/hero/slide3-1.jpg ... slide3-3.jpg
    Jika file belum ada, bingkai menampilkan ilustrasi cadangan (bukan cover katalog). */
 const heroArt=i=>`<div class="trio">${SL[i].items().map((t,j)=>t?`<div class="phone ph${j}">${art(t,250,480,j,`img/hero/slide${i+1}-${j+1}`)}</div>`:"").join("")}</div>`;
+/* ===== GAMBAR "PILIHAN TEMPLATE" & "LAYANAN CUSTOM" — diambil dari folder img/hero =====
+   Kotak "Mulai dari Rp...": img/hero/slide2-1, slide2-2 (tengah, besar), slide2-3
+   HP "Hasil akhir" di Layanan Custom: img/hero/slide1-2
+   Semua frame HP di situs ini memakai folder img/hero:
+   - hero beranda: slide1-*, slide2-*, slide3-*  - hero halaman dalam (Fitur, Cara Pemesanan, dll): slide1-1, slide1-2, slide1-3
+   - HP tunggal (detail fitur & detail template): PHONE_IMG
+   Ganti nama file di baris-baris di bawah ini jika ingin memakai gambar lain.
+   Format .png / .jpg / .jpeg / .webp. Jika file belum ada, tampil ilustrasi cadangan. */
+const PROMO_IMG=n=>`img/hero/slide2-${n}`;
+const CUSTOM_IMG="img/hero/slide1-2";
+const PHONE_IMG="img/hero/slide1-2";   // HP tunggal: halaman detail fitur & detail template
+const promoArt=items=>`<div class="trio">${items.map((t,i)=>t?`<div class="phone ph${i}">${art(t,250,480,i,PROMO_IMG(i+1))}</div>`:"").join("")}</div>`;
 
 /* ===== GAMBAR KATEGORI — terpisah dari cover katalog =====
    Letakkan file di: img/kategori/basic.jpg, standard.jpg, premium.jpg, adat.jpg */
@@ -691,16 +767,16 @@ function footer(){return `<div class="bn"><div class="wrap">${[["Demo interaktif
 const P={};
 P.home=()=>{
   const pop=T.slice(-6).reverse(); // Menampilkan 6 template terbaru otomatis
-  const minPrice=T.length?Math.min(...T.map(t=>t.p)):49000;
+  const minPrice=T.some(t=>t.p>0)?Math.min(...T.filter(t=>t.p>0).map(t=>t.p)):49000;
   const adatThemes=[...new Set(T.filter(t=>t.cat==="Adat").map(t=>t.th))];
   return `${slider()}${strip()}
 <div class="mq" aria-hidden="true"><div>${Array(14).fill("<span>Elegan</span>✦<span>Personal</span>✦<span>Berkesan</span>✦").join("")}</div></div>
 <section class="alt"><div class="wrap center"><h2>Undangan yang praktis dan terasa personal</h2><p class="lead">Kami menyediakan undangan pernikahan digital yang mudah dibagikan dan bisa disesuaikan dengan kebutuhan Anda.</p></div></section>
 <section class="swsec"><div class="wrap center"><h2>Pilihan lengkap untuk hari bahagiamu</h2><p class="lead">Dari desain minimalis sampai tema adat Nusantara.</p><div class="swrow">${[[T.length,"template siap pakai","Basic hingga Premium","tc","Koleksi"],[4,"kategori paket","Basic, Standard, Premium, Adat","cr","Paket"],[adatThemes.length||6,"tema adat Nusantara",adatThemes.length?adatThemes.join(", "):"Jawa, Sunda, Minang, Batak, Bugis, Bali","cl","Budaya"]].map(([n,l,d,c,tag],i)=>`<a href="${["#katalog","#fitur-paket-template","#katalog-adat"][i]}" class="sw ${c}" style="--d:${i*-1.7}s"><span class="str"></span><span class="hole"></span><div class="tg">${tag}</div><div class="bt"><span class="num" data-count="${n}">0</span><b>${l}</b><p>${d}</p></div></a>`).join("")}</div></div></section>
 <section><div class="wrap"><div class="sh2"><h2>Kategori Template</h2><div class="rt"><a class="lnk" href="#katalog">Lihat semua template</a><div class="hbs"><button data-dir="-1" aria-label="Geser ke kiri">‹</button><button data-dir="1" aria-label="Geser ke kanan">›</button></div></div></div><div class="hscroll">${Object.keys(CATS).map(c=>`<a class="ov" href="#katalog-${c.toLowerCase()}"><div class="thumb"><img src="img/kategori/${c.toLowerCase()}.png" data-b="img/kategori/${c.toLowerCase()}" data-i="0" alt="${c}" onerror="nx(this,'${c}')"></div><h3>${c}</h3><p style="font-size:.85rem">${CATS[c]}</p></a>`).join("")}</div></div></section>
-<section style="padding:40px 0"><div class="wrap promo"><div class="pl"><p>Pilihan template</p><h2>Mulai dari ${RP(minPrice)}</h2><p>Lihat demo interaktif, pilih yang cocok, lalu pesan lewat WhatsApp.</p><a class="btn" style="background:#fff;color:var(--tc);border-color:#fff" href="#katalog">Lihat Katalog</a></div><div class="pr">${trio(pick(["Standard","Premium","Adat"],3))}</div></div></section>
+<section style="padding:40px 0"><div class="wrap promo"><div class="pl"><p>Pilihan template</p><h2>Mulai dari ${RP(minPrice)}</h2><p>Lihat demo interaktif, pilih yang cocok, lalu pesan lewat WhatsApp.</p><a class="btn" style="background:#fff;color:var(--tc);border-color:#fff" href="#katalog">Lihat Katalog</a></div><div class="pr">${promoArt(pick(["Standard","Premium","Adat"],3))}</div></div></section>
 <section class="alt"><div class="wrap"><div class="sh2"><h2>Template Terbaru</h2><div class="rt"><a class="lnk" href="#katalog">Lihat semua</a><div class="hbs"><button data-dir="-1" aria-label="Geser ke kiri">‹</button><button data-dir="1" aria-label="Geser ke kanan">›</button></div></div></div><div class="hscroll">${pop.map(t=>tCard(t,1)).join("")}</div></div></section>
-<section class="cst"><svg class="sbg2" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${orn({ac:"#fff",o:"flower"},100,110,2.4)}${orn({ac:"#fff",o:"leaf"},1100,600,2.6)}${orn({ac:"#fff",o:"diamond"},1080,90,1.8)}${orn({ac:"#fff",o:"batik"},130,600,1.8)}</svg><div class="wrap"><div class="cs"><div class="ct"><span class="pill">Layanan Custom</span><h2>Undangan Custom, Dirancang dari Awal sampai Akhir</h2><p>Punya konsep, tema, atau cerita sendiri? Kami merancang undangan eksklusif untuk Anda, dari konsultasi ide sampai link siap dibagikan.</p><ul class="ck"><li><a href="#fitur-konsep-tema">Konsep dan tema sesuai cerita Anda</a></li><li><a href="#fitur-desain-eksklusif">Desain eksklusif, bukan template</a></li><li><a href="#fitur-warna-font-ornamen">Warna, font, dan ornamen pilihan Anda</a></li><li><a href="#fitur-animasi-musik-video">Animasi, musik, dan video sesuai keinginan</a></li><li><a href="#fitur-fitur-tambahan">Fitur tambahan sesuai kebutuhan acara</a></li><li><a href="#fitur-pendampingan">Pendampingan sampai undangan siap tayang</a></li></ul><div class="row"><a class="btn" href="${waC()}" target="_blank" rel="noopener">Konsultasi Undangan Custom</a><a class="btn o" style="color:#F6EFE3;border-color:#F6EFE3" href="#cara-pemesanan">Lihat Alur Pemesanan</a></div><p class="note" style="margin-top:14px">Estimasi biaya disampaikan setelah konsultasi.</p></div><div class="cv"><a class="chip" href="#fitur-konsep-tema" style="top:4%;left:0">Konsep</a><a class="chip" href="#fitur-warna-font-ornamen" style="top:16%;right:-2%">Warna</a><a class="chip" href="#fitur-warna-font-ornamen" style="bottom:14%;left:2%">Font</a><a class="chip" href="#fitur-animasi-musik-video" style="bottom:4%;right:4%">Musik</a><div><div class="sk"><svg viewBox="0 0 250 480" fill="none" stroke="#F6EFE3" stroke-width="2.5" stroke-linecap="round"><circle class="ln" cx="125" cy="140" r="62"/><path class="ln" d="M70 245H180M90 272H160"/><path class="ln" d="M55 330H195M55 356H195M55 382H140"/><rect class="ln" x="80" y="420" width="90" height="30" rx="15"/><path class="ln" d="M30 40H100M150 40H220"/></svg></div><span class="cap">Ide Anda</span></div><span class="ar2">➜</span><div><div class="phone">${art(T.find(x=>x.cat==="Premium")||T[0],250,480,7)}</div><span class="cap">Hasil akhir</span></div></div></div><div class="jr">${[["Konsultasi","Ceritakan ide dan kebutuhan acara."],["Konsep","Moodboard, warna, dan gaya desain."],["Desain","Rancangan eksklusif untuk Anda."],["Pengembangan","Animasi, fitur, dan uji tampilan."],["Peluncuran","Link siap dibagikan ke tamu."]].map(([t,d],i)=>`<div class="jc"><b>${i+1}</b><h4>${t}</h4><p>${d}</p></div>`).join("")}</div></div></section>
+<section class="cst"><svg class="sbg2" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${orn({ac:"#fff",o:"flower"},100,110,2.4)}${orn({ac:"#fff",o:"leaf"},1100,600,2.6)}${orn({ac:"#fff",o:"diamond"},1080,90,1.8)}${orn({ac:"#fff",o:"batik"},130,600,1.8)}</svg><div class="wrap"><div class="cs"><div class="ct"><span class="pill">Layanan Custom</span><h2>Undangan Custom, Dirancang dari Awal sampai Akhir</h2><p>Punya konsep, tema, atau cerita sendiri? Kami merancang undangan eksklusif untuk Anda, dari konsultasi ide sampai link siap dibagikan.</p><ul class="ck"><li><a href="#fitur-konsep-tema">Konsep dan tema sesuai cerita Anda</a></li><li><a href="#fitur-desain-eksklusif">Desain eksklusif, bukan template</a></li><li><a href="#fitur-warna-font-ornamen">Warna, font, dan ornamen pilihan Anda</a></li><li><a href="#fitur-animasi-musik-video">Animasi, musik, dan video sesuai keinginan</a></li><li><a href="#fitur-fitur-tambahan">Fitur tambahan sesuai kebutuhan acara</a></li><li><a href="#fitur-pendampingan">Pendampingan sampai undangan siap tayang</a></li></ul><div class="row"><a class="btn" href="${waC()}" target="_blank" rel="noopener">Konsultasi Undangan Custom</a><a class="btn o" style="color:#F6EFE3;border-color:#F6EFE3" href="#cara-pemesanan">Lihat Alur Pemesanan</a></div><p class="note" style="margin-top:14px">Estimasi biaya disampaikan setelah konsultasi.</p></div><div class="cv"><a class="chip" href="#fitur-konsep-tema" style="top:4%;left:0">Konsep</a><a class="chip" href="#fitur-warna-font-ornamen" style="top:16%;right:-2%">Warna</a><a class="chip" href="#fitur-warna-font-ornamen" style="bottom:14%;left:2%">Font</a><a class="chip" href="#fitur-animasi-musik-video" style="bottom:4%;right:4%">Musik</a><div><div class="sk"><svg viewBox="0 0 250 480" fill="none" stroke="#F6EFE3" stroke-width="2.5" stroke-linecap="round"><circle class="ln" cx="125" cy="140" r="62"/><path class="ln" d="M70 245H180M90 272H160"/><path class="ln" d="M55 330H195M55 356H195M55 382H140"/><rect class="ln" x="80" y="420" width="90" height="30" rx="15"/><path class="ln" d="M30 40H100M150 40H220"/></svg></div><span class="cap">Ide Anda</span></div><span class="ar2">➜</span><div><div class="phone">${art(T.find(x=>x.cat==="Premium")||T[0],250,480,7,CUSTOM_IMG)}</div><span class="cap">Hasil akhir</span></div></div></div><div class="jr">${[["Konsultasi","Ceritakan ide dan kebutuhan acara."],["Konsep","Moodboard, warna, dan gaya desain."],["Desain","Rancangan eksklusif untuk Anda."],["Pengembangan","Animasi, fitur, dan uji tampilan."],["Peluncuran","Link siap dibagikan ke tamu."]].map(([t,d],i)=>`<div class="jc"><b>${i+1}</b><h4>${t}</h4><p>${d}</p></div>`).join("")}</div></div></section>
 <section class="how"><div class="wrap center"><h2>Cara Pemesanan</h2><p class="lead">Empat langkah ringkas lewat WhatsApp.</p><div class="hw"><div class="hs"><div class="hn">1</div><a class="hc" href="#katalog"><span class="hi">❏</span><b>Pilih template</b><p>Jelajahi katalog Basic, Standard, Premium, dan Adat.</p></a></div><div class="hs"><div class="hn">2</div><a class="hc" href="#fitur-demo-interaktif"><span class="hi">▶</span><b>Lihat demo</b><p>Coba demo interaktifnya langsung di ponsel atau komputer.</p></a></div><div class="hs"><div class="hn">3</div><a class="hc" href="#fitur-pesan-whatsapp"><span class="hi">✆</span><b>Hubungi admin</b><p>Klik pesan, detail template terisi otomatis di WhatsApp.</p></a></div><div class="hs"><div class="hn">4</div><a class="hc" href="#cara-pemesanan"><span class="hi">✎</span><b>Lengkapi data dan bayar</b><p>Kirim data pernikahan, lalu bayar sesuai kesepakatan.</p></a></div></div><div class="row" style="justify-content:center;margin-top:30px"><a class="btn" href="#cara-pemesanan">Lihat alur lengkap</a></div></div></section>
 <section class="alt"><div class="wrap"><div class="sh2"><h2>Testimoni</h2><div class="rt"><div class="hbs"><button data-dir="-1" aria-label="Geser ke kiri">‹</button><button data-dir="1" aria-label="Geser ke kanan">›</button></div></div></div><p class="note" style="margin:-10px 0 6px">Contoh konten demo, bukan ulasan pelanggan asli.</p><div class="hscroll">${[["Sinta & Raka","Prosesnya cepat dan undangannya cantik sekali."],["Dewi & Arya","Tamu kami mudah membukanya lewat ponsel."],["Maya & Fajar","Fitur RSVP-nya sangat membantu."],["Laras & Bagas","Tema adat Jawa-nya detail dan terasa hangat."],["Putri & Dimas","Admin ramah dan cepat membalas pesan."],["Rani & Yoga","Demo-nya membantu kami memilih dengan yakin."]].map(([n,q])=>`<div class="card feat tm"><div class="av">${n[0]}</div><p>“${q}”</p><b style="margin-top:10px">${n}</b><span class="badge">Contoh demo</span></div>`).join("")}</div></div></section>
 <section><div class="wrap"><h2 class="center">Pertanyaan Umum</h2><div style="max-width:700px;margin:24px auto 0">${faqHtml()}</div></div></section>`};
@@ -709,7 +785,7 @@ P.fitur=id=>{const f=FD.find(x=>x.id===id),ix=FD.indexOf(f);
 if(!f){const gs=[...new Set(FD.map(x=>x.g))].filter(g=>g!=="Layanan");return hero("Fitur","Semua yang Undangan Anda Butuhkan","Tinggal klik.","","✦")+`<section style="padding-top:0"><div class="wrap"><div class="gtabs">${gs.map((g,k)=>`<button class="gt" onclick="document.getElementById('g${k}').scrollIntoView({behavior:'smooth'})"><span style="background:linear-gradient(145deg,${GC[g][0]},${GC[g][1]})">${GI[g]}</span>${g}<small>${FD.filter(x=>x.g===g).length}</small></button>`).join("")}</div>${gs.map((g,i)=>`<div id="g${i}" style="margin:${i?46:0}px 0 18px;display:flex;align-items:center;gap:12px;scroll-margin-top:90px"><span class="bigic" style="width:46px;height:46px;font-size:1.2rem;border-radius:14px;animation:none;background:${GC[g][0]}">${GI[g]}</span><h3 style="font-size:1.9rem">${g}</h3></div><div class="grid ${NL.includes(g)?"":"gr"}">${FD.filter(x=>x.g===g).map(NL.includes(g)?kcard:tile).join("")}</div>`).join("")}</div></section>`+ctaB("Ada fitur lain yang Anda inginkan?","Kami bisa menambahkannya.","Tanya Admin",waLink(null))}
 const c=f.lv>2,ts=c?[]:T.filter(t=>LV.indexOf(t.tier||t.cat)>=f.lv),d=ts[0],pv=FD[(ix+FD.length-1)%FD.length],nx=FD[(ix+1)%FD.length],cat=["Basic","Standard","Premium","Adat"];
 const st=c?[["Konsultasi","Ceritakan ide dan kebutuhan acara Anda."],["Desain","Kami merancang dan menyempurnakannya bersama Anda."],["Tayang","Terima link undangan dan bagikan ke tamu."]]:[["Pilih template","Temukan desain yang mendukung fitur ini."],["Coba demo","Rasakan langsung sebagai tamu undangan."],["Pesan","Klik WhatsApp, detail template terisi otomatis."]];
-return `<section class="fh hxd"><div class="wrap fhg"><div><a class="lnk" href="#fitur">← Semua fitur</a><div style="margin:22px 0 14px;display:flex;gap:16px;align-items:center"><span class="bigic">${f.i}</span><span class="pill" style="margin:0;color:var(--tc);border-color:var(--tc)">${f.g}</span></div><h1>${f.t}</h1><p style="margin:14px 0;max-width:520px;font-size:1.05rem">${f.d}</p><div>${(c?["Custom"]:LV.slice(f.lv,3)).map(l=>`<span class="badge">Paket ${l}</span>`).join("")}</div><div class="row">${d?`<a class="btn" href="#demo-${d.id}">Lihat Demo</a>`:""}${c?`<a class="btn" href="${waC()}" target="_blank" rel="noopener">Konsultasi Custom</a>`:wa(null,"Tanya via WhatsApp","btn o")}</div></div><div class="phone">${art(d||T[0],250,480,ix%8)}</div></div></section>
+return `<section class="fh hxd"><div class="wrap fhg"><div><a class="lnk" href="#fitur">← Semua fitur</a><div style="margin:22px 0 14px;display:flex;gap:16px;align-items:center"><span class="bigic">${f.i}</span><span class="pill" style="margin:0;color:var(--tc);border-color:var(--tc)">${f.g}</span></div><h1>${f.t}</h1><p style="margin:14px 0;max-width:520px;font-size:1.05rem">${f.d}</p><div>${(c?["Custom"]:LV.slice(f.lv,3)).map(l=>`<span class="badge">Paket ${l}</span>`).join("")}</div><div class="row">${d?`<a class="btn" href="#demo-${d.id}">Lihat Demo</a>`:""}${c?`<a class="btn" href="${waC()}" target="_blank" rel="noopener">Konsultasi Custom</a>`:wa(null,"Tanya via WhatsApp","btn o")}</div></div><div class="phone">${art(d||T[0],250,480,ix%8,PHONE_IMG)}</div></div></section>
 <section><div class="wrap center"><h2>Yang Anda Dapatkan</h2><div class="chk" style="margin-top:22px">${f.pts.map(x=>`<span>${x}</span>`).join("")}</div></div></section>
 <section class="alt"><div class="wrap"><h2 class="center">Tersedia di Paket Mana?</h2><div class="pk">${cat.map((k,i)=>{const on=c?false:(i<3?i>=f.lv:true);return `<a class="card pad ${on?"on":""}" href="#katalog-${k.toLowerCase()}"><span class="ic" style="color:inherit">${on?"✔":"–"}</span><h3>${k}</h3><p class="note" style="color:inherit">${on?"Termasuk fitur ini":"Tidak termasuk"}</p></a>`}).join("")}<a class="card pad ${c?"on":""}" href="${waC()}" target="_blank" rel="noopener"><span class="ic" style="color:inherit">${c?"✔":"✦"}</span><h3>Custom</h3><p class="note" style="color:inherit">Bisa dirancang sesuai keinginan</p></a></div></div></section>
 <section><div class="wrap"><h2 class="center">${c?"Alur Singkat":"Cara Memakainya"}</h2><div class="hw" style="grid-template-columns:repeat(3,1fr)">${st.map(([t,x],i)=>`<div class="hs"><div class="hn">${i+1}</div><div class="hc"><span class="hi" style="font-size:2.4rem">${(c?["✎","❂","➚"]:["❏","▶","✆"])[i]}</span><b>${t}</b></div></div>`).join("")}</div></div></section>
@@ -724,15 +800,15 @@ const kCard=t=>`<article class="card kc"><button class="heart${saved.has(t.id)?"
 
 P.katalog=(arg)=>{const a=arg?arg[0].toUpperCase()+arg.slice(1):"";F={q:"",cat:CATS[a]?a:"",th:"",pr:"",sort:"new"};limit=12;
 const ths=[...new Set(T.map(t=>t.th))];
-const minPrice=T.length?Math.min(...T.map(t=>t.p)):49000;
+const minPrice=T.some(t=>t.p>0)?Math.min(...T.filter(t=>t.p>0).map(t=>t.p)):49000;
 return `<section class="cst kh"><svg class="sbg2" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${orn({ac:"#fff",o:"flower"},100,120,2.4)}${orn({ac:"#fff",o:"diamond"},1090,100,1.8)}${orn({ac:"#fff",o:"batik"},1050,600,2)}</svg><div class="wrap center"><span class="pill">Katalog Template</span><h1>Temukan Undangan yang Paling Anda</h1><p class="lead" style="margin-top:14px">Dari minimalis hingga tema adat Nusantara. Lihat demo interaktifnya, lalu pesan lewat WhatsApp.</p><div class="ks"><input id="fq" placeholder="Cari nama atau kode template (misal: T001)…" aria-label="Cari template"><span class="btn s">⌕ Cari</span></div><div class="kst"><div><b>${T.length}</b>Template</div><div><b>${Object.keys(CATS).length}</b>Kategori</div><div><b>${ths.length}</b>Tema</div><div><b>${RP(minPrice)}</b>Harga mulai</div></div></div></section>
 <section style="padding-top:44px"><div class="wrap"><div class="ktabs">${["",...Object.keys(CATS)].map(c=>`<button class="kt${F.cat===c?" on":""}" data-c="${c}">${c||"Semua"}<small>${c?T.filter(t=>t.cat===c).length:T.length}</small></button>`).join("")}</div><p class="center note" id="kd" style="margin-top:12px"></p>
-<div class="kbar"><span><b id="kc">0</b> template ditemukan</span><div class="filters" style="margin:0"><select id="fth" aria-label="Tema"><option value="">Semua tema</option>${ths.map(c=>`<option>${c}</option>`).join("")}</select><select id="fp" aria-label="Harga"><option value="">Semua harga</option><option value="a">Di bawah Rp100.000</option><option value="b">Rp100.000 – Rp170.000</option><option value="c">Di atas Rp170.000</option></select><select id="fs" aria-label="Urutkan"><option value="new">Terbaru</option><option value="lo">Harga termurah</option><option value="hi">Harga termahal</option></select><button class="btn o s" id="frs">Reset</button></div></div>
+<div class="kbar"><span><b id="kc">0</b> template ditemukan</span><div class="filters" style="margin:0"><select id="fth" aria-label="Tema"><option value="">Semua tema</option>${ths.map(c=>`<option>${c}</option>`).join("")}</select><select id="fp" aria-label="Harga"><option value="">Semua harga</option>${PRICE_OPTS.map(o=>`<option value="${o.v}">${o.label}</option>`).join("")}</select><select id="fs" aria-label="Urutkan"><option value="new">Terbaru</option><option value="lo">Harga termurah</option><option value="hi">Harga termahal</option></select><button class="btn o s" id="frs">Reset</button></div></div>
 <div class="grid" id="list"></div><div id="more-wrap" class="center" style="margin-top:32px"></div><div class="cta2"><div><h3>Tidak menemukan yang cocok?</h3><p>Kami bisa membuat undangan custom dari awal sampai akhir.</p></div><a class="btn" href="${waC()}" target="_blank" rel="noopener">Konsultasi Custom</a></div></div></section>`};
 
 function list(resetLimit=true){
   if(resetLimit)limit=12;
-  let r=T.filter(t=>(!F.q||t.n.toLowerCase().includes(F.q.toLowerCase())||t.id.toLowerCase().includes(F.q.toLowerCase()))&&(!F.cat||t.cat===F.cat)&&(!F.th||t.th===F.th)&&(!F.pr||(F.pr=="a"?t.p<100000:F.pr=="b"?t.p>=100000&&t.p<=170000:t.p>170000)));
+  let r=T.filter(t=>(!F.q||t.n.toLowerCase().includes(F.q.toLowerCase())||t.id.toLowerCase().includes(F.q.toLowerCase()))&&(!F.cat||t.cat===F.cat)&&(!F.th||t.th===F.th)&&(!F.pr||(PRICE_OPTS.find(o=>o.v===F.pr)||{test:()=>true}).test(t.p)));
   if(F.sort=="new")r=[...r].reverse();
   if(F.sort=="lo")r=[...r].sort((a,b)=>a.p-b.p);
   if(F.sort=="hi")r=[...r].sort((a,b)=>b.p-a.p);
@@ -765,7 +841,7 @@ const ctaB=(h,pp,l,u)=>`<section style="padding-top:0"><div class="wrap"><div cl
 
 P.detail=id=>{const t=T.find(x=>x.id===id);if(!t)return P.katalog();const feat={Basic:["Cover undangan","Nama mempelai","Detail acara","Countdown","Google Maps","Musik latar"],Standard:["Semua fitur Basic","Galeri foto","Love Story","RSVP","Ucapan dan doa","Amplop digital"],Premium:["Semua fitur Standard","Animasi pembukaan","Video prewedding","Galeri tambahan","Personalisasi warna dan font"]}[t.tier||t.cat]||["Cover undangan","Detail acara","RSVP","Ucapan dan doa"];
 const sim=T.filter(x=>x.id!==t.id&&(x.cat===t.cat||x.th===t.th)).slice(0,4);
-return `<section class="fh" style="background:linear-gradient(120deg,${t.bg},${t.ac});color:${t.ink}"><div class="wrap fhg"><div><a class="lnk" style="color:inherit;border-color:currentColor" href="#katalog">← Kembali ke Katalog</a><div style="margin:20px 0 10px"><span class="badge">${kat(t)}</span><span class="badge">${t.th}</span><span class="badge">${t.id}</span></div><h1>${t.n}</h1><div class="price" style="font-size:2rem;margin:10px 0;color:inherit">${RP(t.p)}</div><p style="max-width:480px">Undangan digital bertema ${t.th.toLowerCase()} dengan ${feat.length} fitur unggulan, siap dibagikan lewat satu link.</p><div class="row"><a class="btn" style="background:#fff;color:var(--tc);border-color:#fff" href="#demo-${t.id}">▶ Lihat Demo</a>${wa(t,"Pesan via WhatsApp","btn o\" style=\"color:inherit;border-color:currentColor")}</div></div><div class="phone" style="width:270px;height:540px">${art(t,250,480)}</div></div></section>
+return `<section class="fh" style="background:linear-gradient(120deg,${t.bg},${t.ac});color:${t.ink}"><div class="wrap fhg"><div><a class="lnk" style="color:inherit;border-color:currentColor" href="#katalog">← Kembali ke Katalog</a><div style="margin:20px 0 10px"><span class="badge">${kat(t)}</span><span class="badge">${t.th}</span><span class="badge">${t.id}</span></div><h1>${t.n}</h1><div class="price" style="font-size:2rem;margin:10px 0;color:inherit">${RP(t.p)}</div><p style="max-width:480px">Undangan digital bertema ${t.th.toLowerCase()} dengan ${feat.length} fitur unggulan, siap dibagikan lewat satu link.</p><div class="row"><a class="btn" style="background:#fff;color:var(--tc);border-color:#fff" href="#demo-${t.id}">▶ Lihat Demo</a>${wa(t,"Pesan via WhatsApp","btn o\" style=\"color:inherit;border-color:currentColor")}</div></div><div class="phone" style="width:270px;height:540px">${art(t,250,480,0,PHONE_IMG)}</div></div></section>
 <section><div class="wrap"><h2 class="center">Fitur Template</h2><p class="lead center">Klik fitur untuk melihat penjelasannya.</p><div class="grid">${feat.map(f=>`<a class="card pt fc" href="#${FL[f]?"fitur-"+FL[f]:"fitur"}"><b class="pn">✦</b><p>${f}</p></a>`).join("")}</div></div></section>
 <section class="alt"><div class="wrap center"><h2>Palet dan Gaya</h2><p class="lead">Warna dan huruf yang membentuk karakter template ini.</p><div class="sws">${[["Latar",t.bg],["Teks",t.ink],["Aksen",t.ac]].map(([l,c])=>`<div><span style="background:${c}"></span><b>${l}</b><br>${c.toUpperCase()}</div>`).join("")}<div><span style="background:#fff;display:grid;place-items:center;font:600 1.8rem ${t.f};color:${t.ink}">Aa</span><b>Huruf</b><br>${t.f.includes("Cormorant")?"Cormorant":"Poppins"}</div></div></div></section>
 ${sim.length?`<section><div class="wrap"><div class="sh2"><h2>Template Serupa</h2><a class="lnk" href="#katalog">Lihat semua</a></div><div class="grid">${sim.map(tCard).join("")}</div></div></section>`:""}
