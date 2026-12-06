@@ -10,7 +10,7 @@ const T = [
   {id:"T009", n:"Adat Minang – Songket", cat:"Adat", th:"Minang", p:179000, tier:"Premium", bg:"#7a1f24", ink:"#f6e3b5", ac:"#e0b04f", f:"'Cormorant Garamond',serif", o:"diamond"},
   {id:"T010", n:"Adat Batak – Ulos", cat:"Adat", th:"Batak", p:129000, tier:"Basic", bg:"#1f1f1f", ink:"#f2e6d0", ac:"#c0392b", f:"'Poppins',sans-serif", o:"line"},
   {id:"T011", n:"Strawberry Matcha", cat:"Premium", th:"Floral", p:199000, bg:"#FFF9F1", ink:"#5a463f", ac:"#E99AA8", f:"'Cormorant Garamond',serif", o:"flower"},
-  {id:"T012", n:"Adat Sunda - Sage Orchid Garden", cat:"Standard", th:"Sunda", p:129000, bg:"#F8F6EF", ink:"#354B3C", ac:"#C6A66B", f:"'Cormorant Garamond',serif", o:"leaf"},
+  {id:"T012", n:"Adat Sunda - Sage Orchid Garden", cat:"Adat", th:"Sunda", p:129000, bg:"#F8F6EF", ink:"#354B3C", ac:"#C6A66B", f:"'Cormorant Garamond',serif", o:"leaf"},
   {id:"T013", n:"Adat Jawa – Gunungan", cat:"Adat", th:"Jawa", p:179000, tier:"Premium", bg:"#F8F5ED", ink:"#49362B", ac:"#A9854B", f:"'Cormorant Garamond',serif", o:"diamond"},
   {id:"T014", n:"Terracotta Arch", cat:"Standard", th:"Rustic", p:149000, bg:"#f6ecdd", ink:"#3b2a22", ac:"#b9573a", f:"'Cormorant Garamond',serif", o:"line"},
   {id:"T015", n:"Adat Bugis – Bola Ubi", cat:"Adat", th:"Bugis", p:169000, tier:"Premium", bg:"#1d3b4a", ink:"#f6ecd2", ac:"#e0b04f", f:"'Cormorant Garamond',serif", o:"diamond"},
